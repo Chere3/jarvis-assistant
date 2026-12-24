@@ -60,5 +60,5 @@ def test_config_defaults():
     from jarvis.config import Config
     c = Config().expand()
     assert c.claude.builtin_tools and c.claude.builtin_approval == "writes"
-    assert c.tts.provider == "kokoro" and c.tts.voice == "ef_dora"
+    assert c.tts.provider == "macos_say" and c.tts.voice == "Paulina"
     assert str(c.claude.cwd).startswith("/")

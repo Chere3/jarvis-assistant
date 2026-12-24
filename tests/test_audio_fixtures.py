@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 FIX = Path(__file__).parent / "fixtures"
+MODEL = Path(__file__).parents[1] / "models" / "jarvis.onnx"
 
 
 def load(name: str) -> np.ndarray:
@@ -27,6 +28,7 @@ def test_stt_spanish_fixture():
 
 
 @pytest.mark.skipif(not (FIX / "jarvis_es.wav").exists(), reason="ejecuta scripts/make_fixtures.sh")
+@pytest.mark.skipif(not MODEL.exists(), reason="falta models/jarvis.onnx; entrénalo con scripts/train_wakeword.py")
 def test_wakeword_fixtures_and_cooldown():
     """Modelo propio models/jarvis.onnx («Jarvis» sola, es/en) con la configuración por defecto."""
     from jarvis.audio.wakeword import OpenWakeWordProvider, WakeWordDetector
